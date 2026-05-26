@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RTG Formation — Plateforme de formations pédagogiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0D1B2A; --navy2:#162335; --navy3:#1E2F45;
+  --gold:#C9A84C; --gold2:#E8C96A; --gold-light:#FDF6E3;
+  --teal:#1D9E75; --teal-light:#E1F5EE;
+  --bg:#F7F5F0; --surface:#FFFFFF; --surface2:#F2F0EB;
+  --text:#1A1208; --muted:#6B6352; --muted2:#A09880;
+  --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.15);
+  --r:14px; --r-sm:8px;
+  --shadow:0 4px 24px rgba(13,27,42,0.10);
+  --shadow-gold:0 4px 20px rgba(201,168,76,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:var(--navy);height:66px;display:flex;align-items:center;padding:0 2rem;gap:1.5rem;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}
+.brand-logo{width:38px;height:38px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);}
+.brand-name{font-size:16px;font-weight:600;color:white;letter-spacing:.01em;}
+.brand-name span{color:var(--gold2);}
+.nav-links{display:flex;gap:2px;margin-left:auto;}
+.nav-btn{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .15s;}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,0.1);color:white;}
+.cart-btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;}
+.cart-btn:hover{background:var(--gold2);}
+.cart-count{background:var(--navy);color:var(--gold);border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:66px;}.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{background:var(--navy);padding:80px 2rem 70px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold2);font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:.06em;text-transform:uppercase;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;color:white;line-height:1.18;margin-bottom:1.25rem;}
+.hero h1 em{color:var(--gold2);font-style:italic;}
+.hero p{font-size:16px;color:rgba(255,255,255,0.65);line-height:1.75;max-width:540px;margin:0 auto 2.5rem;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;border-radius:12px;padding:14px 28px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;letter-spacing:.01em;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:var(--shadow-gold);}
+.btn-ghost{background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:14px 28px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.14);}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08);}
+.hstat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold2);}
+.hstat-l{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;}
+
+/* ── SECTION ── */
+.section{padding:60px 2rem;max-width:1140px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:2.5rem;}
+.sec-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.5rem;}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--text);}
+.sec-head p{font-size:14px;color:var(--muted);margin-top:.6rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;}
+
+/* ── FORMATIONS GRID ── */
+.formations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+@media(max-width:900px){.formations-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.formations-grid{grid-template-columns:1fr;}}
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .2s;cursor:pointer;}
+.course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(201,168,76,0.3);}
+.course-banner{height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;}
+.course-badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;}
+.badge-new{background:#DCFCE7;color:#166534;}
+.badge-pop{background:#FEF9C3;color:#854D0E;}
+.badge-pro{background:#EDE9FE;color:#5B21B6;}
+.course-body{padding:1.1rem;}
+.course-level{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted2);margin-bottom:4px;}
+.course-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.4;}
+.course-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+.course-meta{display:flex;gap:10px;font-size:11px;color:var(--muted2);margin-bottom:12px;}
+.course-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);}
+.course-price{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--navy);}
+.course-price-old{font-size:11px;color:var(--muted2);text-decoration:line-through;margin-left:4px;}
+.add-btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;}
+.add-btn:hover{background:var(--gold2);}
+.add-btn.added{background:var(--teal);color:white;}
+
+/* ── AGENTS SECTION ── */
+.agents-wrap{background:var(--navy);padding:60px 2rem;}
+.agents-inner{max-width:1140px;margin:0 auto;}
+.agents-inner .sec-head h2{color:white;}
+.agents-inner .sec-head p{color:rgba(255,255,255,0.55);}
+.agents-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+@media(max-width:800px){.agents-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.agents-grid{grid-template-columns:1fr;}}
+.agent-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);padding:1.1rem;cursor:pointer;transition:all .2s;}
+.agent-card:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.4);transform:translateY(-2px);}
+.agent-card.active{background:rgba(201,168,76,0.15);border-color:var(--gold);}
+.agent-e{font-size:24px;margin-bottom:8px;display:block;}
+.agent-n{font-size:13px;font-weight:600;color:white;margin-bottom:3px;}
+.agent-d{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5;}
+
+/* ── CHAT ── */
+.chat-wrap{max-width:860px;margin:2rem auto 0;}
+.chat-box{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);}
+.chat-bar{background:var(--navy2);padding:.85rem 1.25rem;display:flex;align-items:center;gap:10px;}
+.chat-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.chat-lbl{font-size:13px;font-weight:600;color:white;flex:1;}
+.chat-st{font-size:11px;color:var(--gold2);}
+.messages{height:340px;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:12px;background:var(--bg);}
+.messages::-webkit-scrollbar{width:4px;}
+.messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.msg{display:flex;flex-direction:column;max-width:82%;}
+.msg.user{align-self:flex-end;align-items:flex-end;}
+.msg.bot{align-self:flex-start;align-items:flex-start;}
+.msg-lbl{font-size:10px;color:var(--muted2);margin-bottom:3px;font-weight:500;}
+.bubble{padding:.65rem 1rem;border-radius:14px;font-size:13px;line-height:1.7;}
+.msg.user .bubble{background:var(--navy);color:white;border-bottom-right-radius:4px;}
+.msg.bot .bubble{background:white;color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.typing-w{display:flex;gap:5px;padding:.65rem 1rem;background:white;border:1px solid var(--border);border-radius:14px;border-bottom-left-radius:4px;align-self:flex-start;}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--muted2);animation:td 1.1s infinite;}
+.tdot:nth-child(2){animation-delay:.18s;}.tdot:nth-child(3){animation-delay:.36s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-7px);}}
+.suggs{display:flex;gap:6px;flex-wrap:wrap;padding:.75rem 1.25rem;border-top:1px solid var(--border);background:var(--surface2);}
+.sugg{font-size:11px;padding:5px 12px;border:1px solid var(--border2);border-radius:20px;background:white;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.sugg:hover{border-color:var(--gold);color:var(--navy);}
+.input-row{display:flex;gap:10px;padding:.85rem 1rem;border-top:1px solid var(--border);background:white;}
+.chat-inp{flex:1;font-size:13px;font-family:'DM Sans',sans-serif;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--bg);color:var(--text);outline:none;transition:border-color .15s;}
+.chat-inp:focus{border-color:var(--gold);}
+.chat-inp::placeholder{color:var(--muted2);}
+.send-btn{background:var(--gold);color:var(--navy);border:none;border-radius:var(--r-sm);padding:10px 20px;font-size:13px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;}
+.send-btn:hover{background:var(--gold2);}
+.send-btn:disabled{background:#ccc;cursor:not-allowed;}
+
+/* API BAR */
+.api-bar{background:#FEF9C3;border:1px solid #FCD34D;border-radius:var(--r-sm);padding:.85rem 1.1rem;display:flex;gap:10px;align-items:flex-start;margin-bottom:1rem;}
+.api-bar.ok{background:var(--teal-light);border-color:#86EFAC;}
+.api-bar p{font-size:12px;color:#713F12;line-height:1.5;}
+.api-bar.ok p{color:#166534;}
+.api-bar input{width:100%;font-size:12px;padding:6px 10px;margin-top:6px;border:1px solid #FCD34D;border-radius:6px;background:white;font-family:monospace;outline:none;}
+
+/* ── PANIER ── */
+.cart-empty{text-align:center;padding:3rem;color:var(--muted);}
+.cart-empty .ce-ico{font-size:3rem;margin-bottom:1rem;}
+.cart-empty p{font-size:14px;line-height:1.7;}
+.cart-items{display:flex;flex-direction:column;gap:12px;margin-bottom:1.5rem;}
+.cart-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;display:flex;align-items:center;gap:14px;}
+.ci-ico{font-size:2rem;width:52px;height:52px;background:var(--surface2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.ci-level{font-size:11px;color:var(--muted2);}
+.ci-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;}
+.ci-del{background:none;border:none;color:var(--muted2);font-size:18px;cursor:pointer;padding:4px;margin-left:8px;transition:color .15s;}
+.ci-del:hover{color:#DC2626;}
+.cart-summary{background:var(--navy);border-radius:var(--r);padding:1.5rem;color:white;}
+.cs-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:.5rem;color:rgba(255,255,255,0.7);}
+.cs-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.15);margin-top:.5rem;}
+.cs-total span:last-child{font-family:'Playfair Display',serif;color:var(--gold2);}
+.pay-btn{width:100%;margin-top:1rem;background:var(--gold);color:var(--navy);border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;letter-spacing:.01em;}
+.pay-btn:hover{background:var(--gold2);transform:translateY(-1px);}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:.75rem;font-size:11px;color:rgba(255,255,255,0.45);}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr;}}
+.contact-info{background:var(--navy);border-radius:var(--r);padding:2rem;color:white;}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1rem;color:var(--gold2);}
+.contact-info p{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:1.5rem;}
+.contact-detail{display:flex;gap:12px;align-items:flex-start;margin-bottom:1rem;}
+.cd-ico{width:36px;height:36px;background:rgba(201,168,76,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.cd-label{font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:2px;}
+.cd-val{font-size:13px;color:white;font-weight:500;}
+.cd-val a{color:var(--gold2);text-decoration:none;}
+.cd-val a:hover{text-decoration:underline;}
+.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:2rem;}
+.contact-form h3{font-size:16px;font-weight:600;margin-bottom:1.25rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;}
+.form-group input,.form-group textarea,.form-group select{width:100%;font-size:13px;font-family:'DM Sans',sans-serif;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--r-sm);background:var(--bg);color:var(--text);outline:none;transition:border-color .15s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);}
+.form-group textarea{resize:vertical;min-height:120px;}
+.submit-btn{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;margin-top:.5rem;}
+.submit-btn:hover{background:var(--gold2);}
+.form-success{background:var(--teal-light);border:1px solid #86EFAC;border-radius:var(--r-sm);padding:1rem;text-align:center;font-size:13px;color:#166534;margin-top:1rem;display:none;}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.06);padding:3rem 2rem 2rem;}
+.footer-inner{max-width:1140px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr;}}
+.footer-brand-name{font-size:18px;font-weight:700;color:white;margin-bottom:.5rem;}
+.footer-brand-name span{color:var(--gold2);}
+.footer-brand-desc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7;max-width:260px;}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold2);margin-bottom:1rem;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:.5rem;}
+.footer-col ul li a,.footer-col ul li button{font-size:12px;color:rgba(255,255,255,0.5);text-decoration:none;background:none;border:none;font-family:'DM Sans',sans-serif;cursor:pointer;transition:color .15s;}
+.footer-col ul li a:hover,.footer-col ul li button:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.footer-bottom p{font-size:11px;color:rgba(255,255,255,0.3);}
+.footer-bottom a{color:var(--gold2);text-decoration:none;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:var(--r);max-width:520px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.modal-close:hover{background:var(--surface2);}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.5rem;}
+.modal p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.modal-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:1.25rem;}
+.modal-price span{font-size:14px;color:var(--muted2);font-family:'DM Sans',sans-serif;text-decoration:line-through;margin-left:6px;}
+.modal-includes{background:var(--surface2);border-radius:var(--r-sm);padding:1rem;margin-bottom:1.25rem;}
+.modal-includes h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.6rem;}
+.modal-includes ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.modal-includes ul li{font-size:12px;color:var(--text);display:flex;gap:7px;}
+.modal-includes ul li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:white;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;border-left:3px solid var(--gold);}
+.toast.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand" onclick="showPage('accueil')">
+    <div class="brand-logo">R</div>
+    <div class="brand-name">RTG <span>Formation</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('accueil')">Accueil</button>
+    <button class="nav-btn" onclick="showPage('formations')">Formations</button>
+    <button class="nav-btn" onclick="showPage('agents')">Agents IA</button>
+    <button class="nav-btn" onclick="showPage('contact')">Contact</button>
+    <button class="cart-btn" onclick="showPage('panier')">
+      🛒 Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ ACCUEIL ═══════ -->
+<div id="page-accueil" class="page active">
+  <div class="hero">
+    <div class="hero-badge">✦ Plateforme N°1 de formation pédagogique IA</div>
+    <h1>Formez-vous avec<br><em>l'intelligence artificielle</em><br>au service du savoir</h1>
+    <p>Des formations complètes pour élèves, enseignants et parents. Contenus premium générés et validés par IA, accessibles partout, à votre rythme.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="showPage('formations')">Voir les formations →</button>
+      <button class="btn-ghost" onclick="showPage('agents')">Tester les agents IA gratuits</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-n">8</div><div class="hstat-l">Agents IA actifs</div></div>
+      <div><div class="hstat-n">24</div><div class="hstat-l">Formations disponibles</div></div>
+      <div><div class="hstat-n">3</div><div class="hstat-l">Niveaux scolaires</div></div>
+      <div><div class="hstat-n">100%</div><div class="hstat-l">En français</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-tag">Nos formations populaires</div>
+      <h2>Commencez votre apprentissage</h2>
+      <p>Sélection de nos meilleures formations pédagogiques</p>
+    </div>
+    <div class="formations-grid" id="homeCoursesGrid"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-gold" onclick="showPage('formations')">Voir toutes les formations →</button>
+    </div>
+  </div>
+
+  <div style="background:var(--gold-light);border-top:1px solid rgba(201,168,76,0.2);border-bottom:1px solid rgba(201,168,76,0.2);padding:50px 2rem;text-align:center;">
+    <div style="max-width:600px;margin:0 auto;">
+      <div class="sec-tag">Agents IA gratuits inclus</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:.75rem;">Posez vos questions à nos 8 agents spécialisés</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem;line-height:1.7;">En complément de vos formations, nos agents IA répondent à vos questions 24h/24. Maths, sciences, littérature, histoire — un expert pour chaque matière.</p>
+      <button class="btn-gold" onclick="showPage('agents')">Accéder aux agents IA →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FORMATIONS ═══════ -->
+<div id="page-formations" class="page">
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-tag">Catalogue complet</div>
+      <h2>Toutes nos formations</h2>
+      <p>Des contenus pédagogiques premium pour chaque niveau et chaque matière</p>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;" id="filterBtns">
+      <button class="sugg active-filter" onclick="filterCourses('all',this)" style="background:var(--navy);color:white;border-color:var(--navy);">Tous les niveaux</button>
+      <button class="sugg" onclick="filterCourses('primaire',this)">Primaire</button>
+      <button class="sugg" onclick="filterCourses('college',this)">Collège</button>
+      <button class="sugg" onclick="filterCourses('lycee',this)">Lycée</button>
+      <button class="sugg" onclick="filterCourses('enseignant',this)">Enseignants</button>
+    </div>
+
+    <div class="formations-grid" id="allCoursesGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════ AGENTS IA ═══════ -->
+<div id="page-agents" class="page">
+  <div class="agents-wrap">
+    <div class="agents-inner">
+      <div class="sec-head">
+        <div class="sec-tag" style="color:var(--gold2);">Assistants IA inclus</div>
+        <h2>Choisissez votre agent pédagogique</h2>
+        <p>8 experts IA disponibles 24h/24 pour répondre à toutes vos questions</p>
+      </div>
+      <div class="agents-grid" id="agentsGrid"></div>
+
+      <div class="chat-wrap">
+        <div class="api-bar" id="apiBanner">
+          <div style="flex:1">
+            <p>🔑 <strong>Clé API Anthropic requise</strong> pour activer les agents IA. Obtenez-la sur <a href="https://console.anthropic.com" target="_blank" style="color:#713F12;font-weight:600;">console.anthropic.com</a></p>
+            <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." oninput="saveKey(this.value)"/>
+          </div>
+        </div>
+        <div class="chat-box">
+          <div class="chat-bar">
+            <div class="chat-dot"></div>
+            <div class="chat-lbl" id="chatLabel">Sélectionnez un agent ci-dessus</div>
+            <div class="chat-st" id="chatSt"></div>
+          </div>
+          <div class="messages" id="messages">
+            <div style="height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted2);">
+              <div style="font-size:2.5rem;">👆</div>
+              <p style="font-size:13px;text-align:center;max-width:220px;line-height:1.5;">Choisissez un agent pédagogique pour démarrer</p>
+            </div>
+          </div>
+          <div class="suggs" id="suggs"></div>
+          <div class="input-row">
+            <input class="chat-inp" id="userInput" placeholder="Posez votre question ici..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+            <button class="send-btn" id="sendBtn" onclick="sendMsg()">Envoyer →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PANIER ═══════ -->
+<div id="page-panier" class="page">
+  <div class="section" style="max-width:860px;">
+    <div class="sec-head">
+      <div class="sec-tag">Mon espace achat</div>
+      <h2>Mon panier</h2>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div id="page-contact" class="page">
+  <div class="section" style="max-width:960px;">
+    <div class="sec-head">
+      <div class="sec-tag">Nous écrire</div>
+      <h2>Contactez RTG Formation</h2>
+      <p>Notre équipe pédagogique vous répond sous 24h ouvrées</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>RTG Formation</h3>
+        <p>Plateforme de formations pédagogiques en ligne propulsée par l'intelligence artificielle. Nous accompagnons élèves, enseignants et parents vers la réussite scolaire.</p>
+        <div class="contact-detail">
+          <div class="cd-ico">✉️</div>
+          <div><div class="cd-label">Email de contact</div><div class="cd-val"><a href="mailto:contact@rtg-formation.fr">contact@rtg-formation.fr</a></div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-ico">🕐</div>
+          <div><div class="cd-label">Horaires de réponse</div><div class="cd-val">Lundi — Vendredi, 9h — 18h</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-ico">🌍</div>
+          <div><div class="cd-label">Service</div><div class="cd-val">100% en ligne — France & international</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-ico">🎓</div>
+          <div><div class="cd-label">Spécialité</div><div class="cd-val">Formations pédagogiques IA — Tous niveaux</div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Envoyez-nous un message</h3>
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="c-name" placeholder="Votre nom et prénom"/>
+        </div>
+        <div class="form-group">
+          <label>Adresse email</label>
+          <input type="email" id="c-email" placeholder="votre@email.fr"/>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select id="c-subject">
+            <option value="">Choisir un sujet...</option>
+            <option>Question sur une formation</option>
+            <option>Problème technique</option>
+            <option>Demande de devis groupe / établissement</option>
+            <option>Partenariat pédagogique</option>
+            <option>Autre demande</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="c-message" placeholder="Décrivez votre demande en détail..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitContact()">Envoyer le message →</button>
+        <div class="form-success" id="formSuccess">✅ Message envoyé ! Nous vous répondrons à l'adresse contact@rtg-formation.fr dans les 24h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">RTG <span>Formation</span></div>
+        <p class="footer-brand-desc">Plateforme de formations pédagogiques premium, propulsée par l'intelligence artificielle Claude. Élèves, enseignants, parents — apprenez à votre rythme.</p>
+        <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:1rem;">📧 <a href="mailto:contact@rtg-formation.fr" style="color:var(--gold2);text-decoration:none;">contact@rtg-formation.fr</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Formations</h4>
+        <ul>
+          <li><button onclick="filterCourses('primaire');showPage('formations')">Primaire</button></li>
+          <li><button onclick="filterCourses('college');showPage('formations')">Collège</button></li>
+          <li><button onclick="filterCourses('lycee');showPage('formations')">Lycée</button></li>
+          <li><button onclick="filterCourses('enseignant');showPage('formations')">Enseignants</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liens utiles</h4>
+        <ul>
+          <li><button onclick="showPage('agents')">Agents IA gratuits</button></li>
+          <li><button onclick="showPage('panier')">Mon panier</button></li>
+          <li><button onclick="showPage('contact')">Nous contacter</button></li>
+          <li><a href="mailto:contact@rtg-formation.fr">contact@rtg-formation.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 RTG Formation — Tous droits réservés · <a href="mailto:contact@rtg-formation.fr">contact@rtg-formation.fr</a></p>
+      <p style="color:rgba(255,255,255,0.3);font-size:11px;">Propulsé par Claude IA (Anthropic) · Paiement sécurisé</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL détail cours -->
+<div class="modal-overlay" id="courseModal" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DONNÉES ──
+const COURSES = [
+  // PRIMAIRE
+  {id:1,e:"🔢",title:"Mathématiques CP-CE1",level:"Primaire",cat:"primaire",desc:"Nombres, additions, géométrie de base. Méthode ludique et progressive.",price:29,oldPrice:45,duration:"8h",lessons:12,badge:"pop",color:"#E6F1FB",includes:["12 leçons vidéo","Fiches PDF imprimables","40 exercices corrigés","Suivi de progression","Accès à vie"]},
+  {id:2,e:"📝",title:"Français CE2-CM2",level:"Primaire",cat:"primaire",desc:"Grammaire, conjugaison, orthographe. Programme complet du cycle 2.",price:29,oldPrice:45,duration:"10h",lessons:15,badge:"new",color:"#FBEAF0",includes:["15 leçons","Dictées corrigées","Exercices de conjugaison","Quiz interactifs","Accès à vie"]},
+  {id:3,e:"🌿",title:"Sciences et Nature CM1-CM2",level:"Primaire",cat:"primaire",desc:"Le vivant, les matières, la Terre. Expériences simples à faire à la maison.",price:24,oldPrice:39,duration:"6h",lessons:10,badge:"",color:"#EAF3DE",includes:["10 leçons illustrées","Fiches expériences","Quiz scientifiques","Lexique illustré","Accès à vie"]},
+  // COLLEGE
+  {id:4,e:"🧮",title:"Maths 6ème-5ème",level:"Collège",cat:"college",desc:"Fractions, proportionnalité, géométrie plane. Remise à niveau et approfondissement.",price:39,oldPrice:59,duration:"12h",lessons:18,badge:"pop",color:"#EEEDFE",includes:["18 leçons structurées","150 exercices + corrigés","Méthodes de résolution","Annales commentées","Accès à vie"]},
+  {id:5,e:"⚗️",title:"Physique-Chimie 4ème-3ème",level:"Collège",cat:"college",desc:"Atomes, molécules, électricité, optique. Cours conformes au programme officiel.",price:39,oldPrice:59,duration:"14h",lessons:20,badge:"new",color:"#FEF9C3",includes:["20 leçons","Schémas animés","TP guidés","Fiches bilan","Accès à vie"]},
+  {id:6,e:"🌍",title:"Histoire-Géographie 5ème-3ème",level:"Collège",cat:"college",desc:"Grandes civilisations, géopolitique, citoyenneté. Préparation au brevet.",price:34,oldPrice:49,duration:"10h",lessons:16,badge:"",color:"#E1F5EE",includes:["16 leçons","Cartes interactives","Fiches chronologie","Sujets de brevet","Accès à vie"]},
+  {id:7,e:"📖",title:"Français — Brevet",level:"Collège",cat:"college",desc:"Rédaction, analyse de texte, grammaire. Méthode complète pour décrocher le brevet.",price:44,oldPrice:65,duration:"16h",lessons:22,badge:"pro",color:"#FAECE7",includes:["22 leçons","Sujets corrigés","Méthode dissertation","Commentaire guidé","Accès à vie"]},
+  // LYCEE
+  {id:8,e:"📐",title:"Maths Seconde",level:"Lycée",cat:"lycee",desc:"Fonctions, statistiques, géométrie analytique. Transition collège-lycée réussie.",price:49,oldPrice:79,duration:"18h",lessons:24,badge:"pop",color:"#EEEDFE",includes:["24 leçons","Exercices par chapitre","Méthodes pas à pas","Corrigés détaillés","Accès à vie"]},
+  {id:9,e:"🧬",title:"SVT Terminale",level:"Lycée",cat:"lycee",desc:"Génétique, évolution, système nerveux. Préparation optimale au Bac.",price:54,oldPrice:85,duration:"20h",lessons:26,badge:"pro",color:"#E1F5EE",includes:["26 leçons approfondies","Schémas en couleur","Sujets de Bac","Fiches mémo","Accès à vie"]},
+  {id:10,e:"⚛️",title:"Physique-Chimie Terminale",level:"Lycée",cat:"lycee",desc:"Mécanique, électricité, thermodynamique. Le programme complet pour le Bac.",price:54,oldPrice:85,duration:"22h",lessons:28,badge:"new",color:"#FEF9C3",includes:["28 leçons","Démonstrations animées","Exercices de Bac","Annales corrigées","Accès à vie"]},
+  {id:11,e:"📚",title:"Philosophie Terminale",level:"Lycée",cat:"lycee",desc:"Dissertations, auteurs, concepts clés. Méthode éprouvée pour réussir la philo au Bac.",price:49,oldPrice:75,duration:"14h",lessons:20,badge:"",color:"#FBEAF0",includes:["20 leçons","20 plans de dissertation","Citations essentielles","Méthodologie complète","Accès à vie"]},
+  // ENSEIGNANTS
+  {id:12,e:"🎓",title:"Créer des cours avec l'IA",level:"Enseignants",cat:"enseignant",desc:"Maîtrisez les outils IA pour créer des cours engageants en un temps record.",price:69,oldPrice:120,duration:"8h",lessons:12,badge:"pro",color:"#FAEEDA",includes:["12 modules pratiques","Templates réutilisables","Outils IA recommandés","Communauté enseignants","Accès à vie"]},
+  {id:13,e:"🏫",title:"Différenciation pédagogique",level:"Enseignants",cat:"enseignant",desc:"Adapter ses cours à tous les profils d'apprenants grâce à l'IA.",price:79,oldPrice:130,duration:"10h",lessons:14,badge:"new",color:"#E1F5EE",includes:["14 modules","Études de cas","Fiches pratiques","Support live mensuel","Accès à vie"]},
+];
+
+const AGENTS = [
+  {id:1,e:"📚",n:"Cours & Leçons",d:"Génère des cours structurés",sys:"Tu es un expert pédagogue de RTG Formation. Crée des cours clairs en français, avec exemples concrets. Mentionne que des formations complètes sont disponibles sur RTG Formation.",prompts:["Crée un cours sur les fractions","Explique la photosynthèse","La Révolution française"]},
+  {id:2,e:"✏️",n:"Exercices",d:"Crée des exercices sur mesure",sys:"Tu es un créateur d'exercices pédagogiques pour RTG Formation. Génère des exercices avec corrigé. Réponds en français de façon claire et structurée.",prompts:["5 exercices sur les verbes","Exercices maths CM2","Quiz capitales d'Europe"]},
+  {id:3,e:"🎯",n:"Quiz & QCM",d:"Génère des quiz interactifs",sys:"Tu es un créateur de quiz éducatifs pour RTG Formation. Génère des QCM avec 4 choix (A B C D) et indique la bonne réponse à la fin. Max 4 questions.",prompts:["Quiz sur les planètes","QCM Révolution française","Quiz vocabulaire anglais"]},
+  {id:4,e:"🔬",n:"Sciences",d:"Expert sciences et nature",sys:"Tu es un expert scientifique pédagogue pour RTG Formation. Explique les concepts scientifiques simplement avec des analogies du quotidien. Réponds en français.",prompts:["Comment fonctionne l'ADN ?","Explique la gravité","C'est quoi un atome ?"]},
+  {id:5,e:"📖",n:"Littérature",d:"Analyse et création littéraire",sys:"Tu es un expert en littérature française pour RTG Formation. Aide à analyser des textes, résumer, rédiger. Réponds en français avec précision et créativité.",prompts:["Analyse du Petit Prince","Méthode de la dissertation","Résumé de Germinal"]},
+  {id:6,e:"🧮",n:"Mathématiques",d:"Résolution pas à pas",sys:"Tu es un professeur de maths patient pour RTG Formation. Explique chaque étape, donne des exemples numériques. Réponds en français et encourage l'élève.",prompts:["Explique les fractions","Résoudre 2x+5=13","Théorème de Pythagore"]},
+  {id:7,e:"🌍",n:"Histoire & Géo",d:"Histoire, géographie, citoyenneté",sys:"Tu es un expert en histoire-géographie pour RTG Formation. Donne des réponses précises avec dates et faits clés. Réponds en français de façon engageante.",prompts:["Qui était Napoléon ?","Les continents du monde","La Seconde Guerre mondiale"]},
+  {id:8,e:"🤝",n:"Méthode & Aide",d:"Conseils et orientation scolaire",sys:"Tu es un conseiller pédagogique de RTG Formation. Aide avec méthodes de travail, révisions et orientation. Réponds en français avec des conseils pratiques et encourageants.",prompts:["Comment mieux mémoriser ?","Conseils pour réviser le Bac","Gérer le stress des examens"]},
+];
+
+let cart = [];
+let currentAgent = null;
+let chatHistory = [];
+let apiKey = '';
+try { apiKey = localStorage.getItem('rtg_key') || ''; } catch(e){}
+
+// ── INIT ──
+function init() {
+  renderHomeCourses();
+  renderAllCourses();
+  renderAgents();
+  updateCartCount();
+  if (apiKey) {
+    try { document.getElementById('apiKeyInput').value = apiKey; } catch(e){}
+    setApiOk();
+  }
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const map={accueil:0,formations:1,agents:2,contact:4};
+  if(map[name]!==undefined) document.querySelectorAll('.nav-btn')[map[name]]?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='panier') renderCart();
+}
+
+// ── COURSES ──
+function courseCardHTML(c) {
+  const inCart = cart.find(i=>i.id===c.id);
+  return `<div class="course-card" onclick="openModal(${c.id})">
+    <div class="course-banner" style="background:${c.color};">
+      <span style="font-size:3rem;">${c.e}</span>
+      ${c.badge?`<span class="course-badge ${c.badge==='new'?'badge-new':c.badge==='pop'?'badge-pop':'badge-pro'}">${c.badge==='new'?'Nouveau':c.badge==='pop'?'Populaire':'Pro'}</span>`:''}
+    </div>
+    <div class="course-body">
+      <div class="course-level">${c.level}</div>
+      <div class="course-title">${c.title}</div>
+      <div class="course-desc">${c.desc}</div>
+      <div class="course-meta"><span>🕐 ${c.duration}</span><span>📋 ${c.lessons} leçons</span></div>
+      <div class="course-footer">
+        <div><span class="course-price">${c.price}€</span><span class="course-price-old">${c.oldPrice}€</span></div>
+        <button class="add-btn ${inCart?'added':''}" onclick="event.stopPropagation();addToCart(${c.id})">${inCart?'✓ Ajouté':'Ajouter'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomeCourses() {
+  const featured = COURSES.filter(c=>c.badge==='pop' || c.badge==='new').slice(0,6);
+  document.getElementById('homeCoursesGrid').innerHTML = featured.map(courseCardHTML).join('');
+}
+
+let activeFilter = 'all';
+function renderAllCourses(filter='all') {
+  const list = filter==='all' ? COURSES : COURSES.filter(c=>c.cat===filter);
+  document.getElementById('allCoursesGrid').innerHTML = list.map(courseCardHTML).join('');
+}
+
+function filterCourses(f, btn) {
+  activeFilter = f;
+  renderAllCourses(f);
+  document.querySelectorAll('#filterBtns .sugg').forEach(b=>{
+    b.style.background=''; b.style.color=''; b.style.borderColor='';
+  });
+  if(btn){btn.style.background='var(--navy)';btn.style.color='white';btn.style.borderColor='var(--navy)';}
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const c = COURSES.find(x=>x.id===id);
+  if(!c) return;
+  const inCart = cart.find(i=>i.id===id);
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="document.getElementById('courseModal').classList.remove('open')">✕</button>
+    <div style="font-size:3rem;margin-bottom:.75rem;">${c.e}</div>
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted2);margin-bottom:.4rem;">${c.level} · ${c.duration} · ${c.lessons} leçons</div>
+    <h2>${c.title}</h2>
+    <p style="margin-top:.5rem;">${c.desc}</p>
+    <div class="modal-price">${c.price}€ <span>${c.oldPrice}€</span></div>
+    <div class="modal-includes">
+      <h4>Ce qui est inclus</h4>
+      <ul>${c.includes.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>
+    <button class="pay-btn" onclick="addToCart(${c.id});closeModalDirect()">${inCart?'✓ Déjà dans le panier — Voir le panier':'🛒 Ajouter au panier'}</button>
+    <div class="secure-note">🔒 Paiement 100% sécurisé · Accès immédiat</div>`;
+  document.getElementById('courseModal').classList.add('open');
+}
+function closeModal(e){if(e.target.id==='courseModal')document.getElementById('courseModal').classList.remove('open');}
+function closeModalDirect(){document.getElementById('courseModal').classList.remove('open');}
+
+// ── CART ──
+function addToCart(id) {
+  const c = COURSES.find(x=>x.id===id);
+  if (!c) return;
+  if (cart.find(i=>i.id===id)) { showToast('Déjà dans le panier !'); return; }
+  cart.push(c);
+  updateCartCount();
+  renderHomeCourses();
+  renderAllCourses(activeFilter);
+  showToast(`✓ "${c.title}" ajouté au panier`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i=>i.id!==id);
+  updateCartCount();
+  renderCart();
+  renderHomeCourses();
+  renderAllCourses(activeFilter);
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').textContent = cart.length;
+}
+
+function renderCart() {
+  const el = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty">
+      <div class="ce-ico">🛒</div>
+      <p>Votre panier est vide.<br>Découvrez nos formations et commencez votre apprentissage !</p>
+      <button class="btn-gold" style="margin-top:1.5rem;" onclick="showPage('formations')">Voir les formations →</button>
+    </div>`;
+    return;
+  }
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  const oldTotal = cart.reduce((s,i)=>s+i.oldPrice,0);
+  const saved = oldTotal - total;
+  el.innerHTML = `
+    <div class="cart-items">${cart.map(c=>`
+      <div class="cart-item">
+        <div class="ci-ico">${c.e}</div>
+        <div class="ci-info">
+          <div class="ci-title">${c.title}</div>
+          <div class="ci-level">${c.level} · ${c.duration} · ${c.lessons} leçons</div>
+        </div>
+        <div class="ci-price">${c.price}€</div>
+        <button class="ci-del" onclick="removeFromCart(${c.id})" title="Supprimer">✕</button>
+      </div>`).join('')}
+    </div>
+    <div class="cart-summary">
+      <div class="cs-row"><span>Sous-total</span><span>${total}€</span></div>
+      <div class="cs-row"><span>Économie réalisée</span><span style="color:#86EFAC;">-${saved}€</span></div>
+      <div class="cs-total"><span>Total TTC</span><span>${total}€</span></div>
+      <button class="pay-btn" onclick="checkout()">💳 Procéder au paiement — ${total}€</button>
+      <div class="secure-note">🔒 Paiement sécurisé · Stripe · Accès immédiat après paiement</div>
+    </div>`;
+}
+
+function checkout() {
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  showToast(`💳 Redirection vers le paiement sécurisé (${total}€)...`);
+  setTimeout(()=>{
+    alert(`✅ Intégration Stripe en cours de configuration.\n\nPour finaliser votre achat de ${total}€, contactez-nous :\ncontact@rtg-formation.fr\n\nNous vous enverrons un lien de paiement sécurisé sous 2h.`);
+  },800);
+}
+
+// ── AGENTS ──
+function renderAgents() {
+  document.getElementById('agentsGrid').innerHTML = AGENTS.map(a=>`
+    <div class="agent-card" id="ag-${a.id}" onclick="selectAgent(${a.id})">
+      <span class="agent-e">${a.e}</span>
+      <div class="agent-n">${a.n}</div>
+      <div class="agent-d">${a.d}</div>
+    </div>`).join('');
+}
+
+function selectAgent(id) {
+  currentAgent = AGENTS.find(a=>a.id===id);
+  document.querySelectorAll('.agent-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('ag-'+id).classList.add('active');
+  document.getElementById('chatLabel').textContent = currentAgent.e+' '+currentAgent.n;
+  document.getElementById('chatSt').textContent = '● En ligne';
+  chatHistory = [];
+  const msgs = document.getElementById('messages');
+  msgs.innerHTML = `<div class="msg bot"><div class="msg-lbl">${currentAgent.e} ${currentAgent.n}</div><div class="bubble">Bonjour ! Je suis l'agent <strong>${currentAgent.n}</strong> de RTG Formation. ${currentAgent.d}. Comment puis-je vous aider ?</div></div>`;
+  document.getElementById('suggs').innerHTML = currentAgent.prompts.map(p=>`<button class="sugg" onclick="quickSend('${p}')">${p}</button>`).join('');
+}
+
+function saveKey(val) {
+  apiKey = val.trim();
+  try { localStorage.setItem('rtg_key', apiKey); } catch(e){}
+  if(apiKey) setApiOk();
+}
+function setApiOk() {
+  const b = document.getElementById('apiBanner');
+  if(!b) return;
+  b.classList.add('ok');
+  b.querySelector('p').innerHTML = '✅ <strong>Clé API activée.</strong> Les agents RTG Formation sont prêts !';
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('messages');
+  const d = document.createElement('div');
+  d.className='msg '+role;
+  const lbl = role==='bot'?`<div class="msg-lbl">${currentAgent.e} ${currentAgent.n}</div>`:'<div class="msg-lbl">Vous</div>';
+  d.innerHTML = lbl+`<div class="bubble">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(){const m=document.getElementById('messages');const t=document.createElement('div');t.id='typ';t.className='msg bot';t.innerHTML='<div class="typing-w"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>';m.appendChild(t);m.scrollTop=m.scrollHeight;}
+function removeTyping(){const t=document.getElementById('typ');if(t)t.remove();}
+
+async function quickSend(text){document.getElementById('userInput').value=text;await sendMsg();}
+
+async function sendMsg() {
+  if (!currentAgent){alert("Sélectionnez d'abord un agent !");return;}
+  if (!apiKey){alert("Entrez votre clé API Anthropic dans le champ en haut.");return;}
+  const inp=document.getElementById('userInput');
+  const text=inp.value.trim(); if(!text) return;
+  inp.value=''; addMsg('user',text);
+  chatHistory.push({role:'user',content:text});
+  showTyping(); document.getElementById('sendBtn').disabled=true;
+  try {
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:currentAgent.sys,messages:chatHistory})
+    });
+    const data=await r.json();
+    if(data.error) throw new Error(data.error.message);
+    const reply=data.content?.map(b=>b.text||'').join('')||'Désolé, aucune réponse.';
+    removeTyping(); chatHistory.push({role:'assistant',content:reply}); addMsg('bot',reply);
+  } catch(e) { removeTyping(); addMsg('bot','❌ Erreur : '+e.message); }
+  document.getElementById('sendBtn').disabled=false;
+}
+
+// ── CONTACT ──
+function submitContact() {
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const subject=document.getElementById('c-subject').value;
+  const msg=document.getElementById('c-message').value.trim();
+  if(!name||!email||!subject||!msg){alert('Veuillez remplir tous les champs.');return;}
+  const mailto=`mailto:contact@rtg-formation.fr?subject=${encodeURIComponent('[RTG Formation] '+subject)}&body=${encodeURIComponent('Nom : '+name+'\nEmail : '+email+'\n\n'+msg)}`;
+  window.location.href=mailto;
+  document.getElementById('formSuccess').style.display='block';
+  setTimeout(()=>document.getElementById('formSuccess').style.display='none',6000);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+init();
+</script>
+</body>
+</html>

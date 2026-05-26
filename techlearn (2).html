@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechLearn — Apprenez le numérique avec l'IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0f;--ink2:#40404f;--muted:#9090a8;--cream:#f4f2ed;--white:#fff;--accent:#4f46e5;--g1:#4f46e5;--g2:#7c3aed;--green:#059669;--amber:#d97706;--border:rgba(10,10,15,.07);--r:14px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:14px;}
+nav{position:sticky;top:0;z-index:200;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(244,242,237,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;cursor:pointer;}
+.logo span{background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-tabs{display:flex;gap:2px;}
+.ntab{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;}
+.ntab.on{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.nav-ai{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:7px 14px;border-radius:20px;border:none;cursor:pointer;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#a5f3fc;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.view{display:none;animation:fadein .25s ease;}
+.view.on{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero-wrap{max-width:1100px;margin:0 auto;padding:3.5rem 1.5rem 2rem;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(79,70,229,.08);padding:5px 12px;border-radius:20px;margin-bottom:1.4rem;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:1.2rem;max-width:700px;}
+.hl{background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:15px;line-height:1.7;color:var(--ink2);max-width:520px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-p{font-size:13px;font-weight:500;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:12px 24px;border-radius:40px;border:none;cursor:pointer;transition:opacity .15s,transform .15s;}
+.btn-p:hover{opacity:.9;transform:translateY(-1px);}
+.btn-s{font-size:13px;font-weight:500;background:var(--white);color:var(--ink);padding:12px 24px;border-radius:40px;border:1px solid var(--border);cursor:pointer;transition:border-color .2s;}
+.btn-s:hover{border-color:var(--accent);color:var(--accent);}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto 2.5rem;padding:0 1.5rem;gap:12px;}
+.strip-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.strip-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.strip-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.ai-banner{max-width:1100px;margin:0 auto 2.5rem;padding:0 1.5rem;}
+.ai-banner-inner{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4c1d95 100%);border-radius:var(--r);padding:28px 32px;display:flex;align-items:center;gap:24px;overflow:hidden;}
+.ai-icon-wrap{width:52px;height:52px;background:rgba(255,255,255,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.ai-banner-text h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+.ai-banner-text p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.55;}
+.ai-banner-btn{margin-left:auto;flex-shrink:0;font-size:12px;font-weight:600;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);padding:9px 18px;border-radius:20px;cursor:pointer;}
+.ai-banner-btn:hover{background:rgba(255,255,255,.25);}
+.sec{max-width:1100px;margin:0 auto 2.5rem;padding:0 1.5rem;}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.sec-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;}
+.sec-more{font-size:12px;color:var(--accent);cursor:pointer;}
+.mods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.mcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;}
+.mcard::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.mcard:nth-child(3n+1)::after{background:linear-gradient(90deg,var(--g1),var(--g2));}
+.mcard:nth-child(3n+2)::after{background:linear-gradient(90deg,#059669,#0d9488);}
+.mcard:nth-child(3n+3)::after{background:linear-gradient(90deg,#d97706,#dc2626);}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(10,10,15,.09);}
+.mcard-icon{font-size:26px;margin-bottom:10px;}
+.mcard-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px;}
+.mcard-desc{font-size:12px;color:var(--ink2);line-height:1.55;margin-bottom:12px;}
+.mcard-foot{display:flex;justify-content:space-between;align-items:center;}
+.mbadge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;}
+.be{background:rgba(5,150,105,.1);color:#065f46;}
+.bm{background:rgba(217,119,6,.1);color:#78350f;}
+.bh{background:rgba(220,38,38,.1);color:#7f1d1d;}
+.mcard-dur{font-size:11px;color:var(--muted);}
+.ai-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;background:rgba(79,70,229,.08);color:var(--accent);padding:2px 8px;border-radius:10px;margin-top:6px;}
+.plat-wrap{max-width:1100px;margin:0 auto;padding:1.5rem;}
+.plat-top{margin-bottom:1.5rem;}
+.plat-top h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:4px;}
+.plat-top p{font-size:13px;color:var(--muted);}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.fb{font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--white);cursor:pointer;transition:all .15s;}
+.fb.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;cursor:pointer;transition:transform .15s;}
+.pcard:hover{transform:translateY(-2px);}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.pcard-icon{font-size:22px;}
+.pst{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;}
+.sn{background:rgba(79,70,229,.1);color:var(--accent);}
+.sp{background:rgba(217,119,6,.1);color:#78350f;}
+.sd{background:rgba(5,150,105,.1);color:#065f46;}
+.pcard-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px;}
+.pcard-desc{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+.pbar-wrap{height:4px;background:rgba(10,10,15,.06);border-radius:10px;margin-bottom:7px;overflow:hidden;}
+.pbar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--g1),var(--g2));}
+.pcard-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);}
+.ai-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:1.5rem;}
+.ai-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.ai-panel-head h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+.ai-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green);margin-left:auto;}
+.ai-status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;}
+.chat-area{background:var(--cream);border-radius:10px;padding:12px;min-height:100px;max-height:240px;overflow-y:auto;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;}
+.msg{display:flex;gap:8px;align-items:flex-start;}
+.msg-avatar{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ai-av{background:linear-gradient(135deg,var(--g1),var(--g2));}
+.usr-av{background:var(--ink);color:#fff;font-size:10px;font-weight:700;}
+.msg-bubble{background:var(--white);border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.55;color:var(--ink2);max-width:90%;border:1px solid var(--border);}
+.msg.usr{flex-direction:row-reverse;}
+.msg.usr .msg-bubble{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;}
+.chat-input-row{display:flex;gap:8px;}
+.chat-input{flex:1;font-size:13px;padding:9px 14px;border-radius:20px;border:1px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;outline:none;}
+.chat-input:focus{border-color:var(--accent);}
+.chat-send{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;}
+.typing{display:flex;gap:3px;align-items:center;padding:4px 0;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.dash-wrap{max-width:1100px;margin:0 auto;padding:1.5rem;}
+.dash-header{margin-bottom:1.5rem;}
+.dash-header h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:3px;}
+.dash-header p{font-size:13px;color:var(--muted);}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem;}
+.kpi{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;}
+.kpi-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;}
+.kpi-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.kpi.accent .kpi-num{background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.kpi.green .kpi-num{color:var(--green);}
+.kpi.amber .kpi-num{color:var(--amber);}
+.dash-body{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;}
+.dcol{display:flex;flex-direction:column;gap:14px;}
+.dwidget{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;}
+.dw-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;}
+.resume-card{background:linear-gradient(135deg,#1e1b4b,#4c1d95);border-radius:var(--r);padding:20px;color:#fff;margin-bottom:14px;}
+.resume-lbl{font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.resume-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px;}
+.resume-bar-wrap{height:4px;background:rgba(255,255,255,.15);border-radius:10px;margin-bottom:12px;overflow:hidden;}
+.resume-bar-fill{height:100%;background:rgba(255,255,255,.7);border-radius:10px;}
+.resume-btn{font-size:12px;background:rgba(255,255,255,.15);color:#fff;padding:7px 16px;border-radius:20px;cursor:pointer;border:none;}
+.resume-btn:hover{background:rgba(255,255,255,.25);}
+.act-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.act-row:last-child{border:none;}
+.act-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.a1{background:rgba(79,70,229,.1)}.a2{background:rgba(5,150,105,.1)}.a3{background:rgba(217,119,6,.1)}
+.act-name{font-size:12px;font-weight:500;flex:1;}
+.act-time{font-size:11px;color:var(--muted);}
+.act-score{font-size:12px;font-weight:600;color:var(--accent);}
+.badge-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.badge-row:last-child{border:none;}
+.badge-ic{font-size:22px;}
+.badge-name{font-size:12px;font-weight:500;}
+.badge-date{font-size:11px;color:var(--muted);}
+.dp-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.dp-row:last-child{border:none;}
+.dp-ic{font-size:18px;flex-shrink:0;}
+.dp-info{flex:1;}
+.dp-name{font-size:12px;font-weight:500;margin-bottom:4px;}
+.dp-bar-wrap{height:3px;background:rgba(10,10,15,.06);border-radius:10px;overflow:hidden;}
+.dp-bar-fill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:10px;}
+.dp-pct{font-size:11px;color:var(--muted);flex-shrink:0;}
+.mod-page-wrap{max-width:1100px;margin:0 auto;padding:1.5rem;}
+.mod-page-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin-bottom:1.2rem;}
+.mod-page-back:hover{color:var(--accent);}
+.mod-page-hero{background:linear-gradient(135deg,#1e1b4b,#312e81,#4c1d95);border-radius:var(--r);padding:28px 32px;color:#fff;margin-bottom:1.5rem;overflow:hidden;}
+.mph-icon{font-size:36px;margin-bottom:12px;}
+.mph-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:6px;}
+.mph-desc{font-size:13px;opacity:.75;margin-bottom:16px;max-width:500px;}
+.mph-meta{display:flex;gap:16px;font-size:12px;opacity:.7;}
+.mod-page-body{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;}
+.lessons-list{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;}
+.lesson-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer;transition:background .15s;margin-bottom:4px;}
+.lesson-item:hover{background:var(--cream);}
+.lesson-item.active{background:rgba(79,70,229,.06);}
+.l-num{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.l-done{background:rgba(5,150,105,.1);color:var(--green);}
+.l-active{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;}
+.l-todo{background:rgba(10,10,15,.04);color:var(--muted);}
+.l-title{font-size:13px;font-weight:500;flex:1;}
+.l-dur{font-size:11px;color:var(--muted);}
+.ai-tutor{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;}
+.ai-tutor-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ai-tutor-avatar{width:32px;height:32px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.ai-tutor-info h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;}
+.ai-tutor-info p{font-size:10px;color:var(--muted);}
+.ai-loading{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:8px;}
+.spinner{width:14px;height:14px;border:2px solid rgba(79,70,229,.2);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.strip{grid-template-columns:1fr 1fr;}.kpis{grid-template-columns:1fr 1fr;}.dash-body,.mod-page-body{grid-template-columns:1fr;}.ai-banner-inner{flex-direction:column;}.ai-banner-btn{margin:0;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="show('home')">tech<span>learn</span></div>
+  <div class="nav-tabs">
+    <button class="ntab on" id="ntab-home" onclick="show('home')">Accueil</button>
+    <button class="ntab" id="ntab-platform" onclick="show('platform')">Modules</button>
+    <button class="ntab" id="ntab-dashboard" onclick="show('dashboard')">Mon espace</button>
+  </div>
+  <button class="nav-ai" onclick="show('platform')">
+    <div class="ai-dot"></div>IA active
+  </button>
+</nav>
+
+<!-- HOME -->
+<div class="view on" id="view-home">
+  <div class="hero-wrap">
+    <div class="hero-eyebrow">🤖 Propulsé par agents IA</div>
+    <h1 class="hero-title">Apprenez le <span class="hl">numérique</span> guidé par l'intelligence artificielle</h1>
+    <p class="hero-sub">Des modules interactifs sur Python, Data, Web et IA — avec un tuteur IA personnel disponible 24h/24 pour répondre à vos questions et personnaliser votre parcours.</p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="show('platform')">Commencer gratuitement →</button>
+      <button class="btn-s" onclick="show('dashboard')">Mon tableau de bord</button>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="strip-card"><div class="strip-num">9</div><div class="strip-lbl">Modules disponibles</div></div>
+    <div class="strip-card"><div class="strip-num">35h</div><div class="strip-lbl">Contenu pratique</div></div>
+    <div class="strip-card"><div class="strip-num">IA</div><div class="strip-lbl">Tuteur disponible 24/7</div></div>
+    <div class="strip-card"><div class="strip-num">100%</div><div class="strip-lbl">Adapté débutants</div></div>
+  </div>
+  <div class="ai-banner">
+    <div class="ai-banner-inner">
+      <div class="ai-icon-wrap">🤖</div>
+      <div class="ai-banner-text">
+        <h3>Votre tuteur IA personnel — toujours disponible</h3>
+        <p>Posez vos questions, demandez des explications sur mesure ou générez de nouveaux exercices. L'agent IA s'adapte à votre niveau en temps réel.</p>
+      </div>
+      <button class="ai-banner-btn" onclick="show('platform')">Essayer maintenant →</button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-title">Modules disponibles</div>
+      <span class="sec-more" onclick="show('platform')">Voir tout →</span>
+    </div>
+    <div class="mods-grid" id="home-mods"></div>
+  </div>
+</div>
+
+<!-- PLATFORM -->
+<div class="view" id="view-platform">
+  <div class="plat-wrap">
+    <div class="plat-top">
+      <h2>Catalogue des modules</h2>
+      <p>Filtrez par niveau et commencez avec votre tuteur IA</p>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-panel-head">
+        <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;">🤖</div>
+        <h3>Tuteur IA — Demandez ce que vous voulez</h3>
+        <div class="ai-status"><div class="ai-status-dot"></div>En ligne</div>
+      </div>
+      <div class="chat-area" id="chat-area">
+        <div class="msg">
+          <div class="msg-avatar ai-av">🤖</div>
+          <div class="msg-bubble">Bonjour ! Je suis votre tuteur IA TechLearn. Quel module vous intéresse ? Je peux vous expliquer les concepts, créer des exercices personnalisés ou vous aider à choisir votre parcours. 😊</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-in" placeholder="Ex: explique-moi Python, donne-moi un exercice SQL..." onkeydown="if(event.key==='Enter')sendMsg('chat-in','chat-area')">
+        <button class="chat-send" onclick="sendMsg('chat-in','chat-area')">Envoyer</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <button class="fb on" onclick="doFilter(this,'all')">Tous</button>
+      <button class="fb" onclick="doFilter(this,'easy')">Débutant</button>
+      <button class="fb" onclick="doFilter(this,'med')">Intermédiaire</button>
+      <button class="fb" onclick="doFilter(this,'hard')">Avancé</button>
+    </div>
+    <div class="pcards" id="plat-mods"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view" id="view-dashboard">
+  <div class="dash-wrap">
+    <div class="dash-header">
+      <h2>Bonjour, Alex 👋</h2>
+      <p>3 jours de suite — votre tuteur IA a préparé de nouveaux exercices pour vous !</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi accent"><div class="kpi-num">3</div><div class="kpi-lbl">Modules en cours</div></div>
+      <div class="kpi green"><div class="kpi-num">12h</div><div class="kpi-lbl">Temps d'apprentissage</div></div>
+      <div class="kpi amber"><div class="kpi-num">87%</div><div class="kpi-lbl">Score moyen aux quiz</div></div>
+      <div class="kpi"><div class="kpi-num">2</div><div class="kpi-lbl">Badges obtenus</div></div>
+    </div>
+    <div class="dash-body">
+      <div class="dcol">
+        <div class="resume-card">
+          <div class="resume-lbl">Reprendre où vous étiez</div>
+          <div class="resume-title">💻 Python — Leçon 3 : Les fonctions</div>
+          <div class="resume-bar-wrap"><div class="resume-bar-fill" style="width:52%"></div></div>
+          <div style="font-size:11px;opacity:.6;margin-bottom:12px;">52% complété · ~25 min restantes</div>
+          <button class="resume-btn" onclick="openModule()">Continuer la leçon →</button>
+        </div>
+        <div class="dwidget">
+          <div class="dw-title">Modules en cours</div>
+          <div class="dp-row"><div class="dp-ic">💻</div><div class="dp-info"><div class="dp-name">Python pour débutants</div><div class="dp-bar-wrap"><div class="dp-bar-fill" style="width:52%"></div></div></div><div class="dp-pct">52%</div></div>
+          <div class="dp-row"><div class="dp-ic">🌐</div><div class="dp-info"><div class="dp-name">Web & HTML/CSS</div><div class="dp-bar-wrap"><div class="dp-bar-fill" style="width:80%"></div></div></div><div class="dp-pct">80%</div></div>
+          <div class="dp-row"><div class="dp-ic">📊</div><div class="dp-info"><div class="dp-name">Données & Excel</div><div class="dp-bar-wrap"><div class="dp-bar-fill" style="width:100%"></div></div></div><div class="dp-pct">100%</div></div>
+        </div>
+        <div class="dwidget">
+          <div class="dw-title">Activité récente</div>
+          <div class="act-row"><div class="act-ic a1">💻</div><div style="flex:1"><div class="act-name">Python — Variables</div><div class="act-time">Aujourd'hui, 10h22</div></div><div class="act-score">100%</div></div>
+          <div class="act-row"><div class="act-ic a3">📊</div><div style="flex:1"><div class="act-name">Excel — Quiz final</div><div class="act-time">Hier, 18h45</div></div><div class="act-score">87%</div></div>
+          <div class="act-row"><div class="act-ic a2">🌐</div><div style="flex:1"><div class="act-name">HTML/CSS — Leçon 1</div><div class="act-time">Il y a 2 jours</div></div><div class="act-score">95%</div></div>
+        </div>
+      </div>
+      <div class="dcol">
+        <div class="dwidget">
+          <div class="dw-title">🏆 Mes badges</div>
+          <div class="badge-row"><div class="badge-ic">🥇</div><div><div class="badge-name">Initié Python</div><div class="badge-date">Il y a 2 jours</div></div></div>
+          <div class="badge-row"><div class="badge-ic">🎨</div><div><div class="badge-name">Designer Web</div><div class="badge-date">Cette semaine</div></div></div>
+          <div class="badge-row" style="opacity:.35"><div class="badge-ic">🤖</div><div><div class="badge-name">Explorateur IA</div><div class="badge-date">Complétez le module IA</div></div></div>
+          <div class="badge-row" style="opacity:.35"><div class="badge-ic">🗄</div><div><div class="badge-name">Maître SQL</div><div class="badge-date">Commencez SQL</div></div></div>
+        </div>
+        <div class="dwidget">
+          <div class="dw-title">🤖 Recommandation IA</div>
+          <div style="background:rgba(79,70,229,.05);border-radius:10px;padding:12px;font-size:12px;line-height:1.6;color:var(--ink2);">
+            Basé sur vos progrès en Python, votre tuteur IA recommande de commencer <strong>SQL pour débutants</strong> — ces deux compétences se combinent parfaitement pour l'analyse de données.
+          </div>
+          <button class="btn-p" style="margin-top:10px;font-size:12px;padding:9px 18px;" onclick="show('platform')">Voir le module SQL →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE PAGE -->
+<div class="view" id="view-module">
+  <div class="mod-page-wrap">
+    <div class="mod-page-back" onclick="show('platform')">← Retour au catalogue</div>
+    <div class="mod-page-hero">
+      <div class="mph-icon">💻</div>
+      <div class="mph-title">Python pour débutants</div>
+      <div class="mph-desc">Variables, conditions, boucles, fonctions — apprenez Python de zéro avec votre tuteur IA.</div>
+      <div class="mph-meta"><span>6 leçons</span><span>·</span><span>4 heures</span><span>·</span><span>Niveau débutant</span><span>·</span><span>🤖 Tuteur IA inclus</span></div>
+    </div>
+    <div class="mod-page-body">
+      <div class="lessons-list">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;">Leçons</div>
+        <div class="lesson-item"><div class="l-num l-done">✓</div><div class="l-title">1. Introduction à Python</div><div class="l-dur">30 min</div></div>
+        <div class="lesson-item"><div class="l-num l-done">✓</div><div class="l-title">2. Variables et types de données</div><div class="l-dur">40 min</div></div>
+        <div class="lesson-item active"><div class="l-num l-active">3</div><div class="l-title">3. Fonctions et portée</div><div class="l-dur">45 min</div></div>
+        <div class="lesson-item"><div class="l-num l-todo">4</div><div class="l-title">4. Boucles et itérations</div><div class="l-dur">40 min</div></div>
+        <div class="lesson-item"><div class="l-num l-todo">5</div><div class="l-title">5. Listes et dictionnaires</div><div class="l-dur">50 min</div></div>
+        <div class="lesson-item"><div class="l-num l-todo">6</div><div class="l-title">6. Projet final : mini-app</div><div class="l-dur">35 min</div></div>
+      </div>
+      <div class="ai-tutor">
+        <div class="ai-tutor-head">
+          <div class="ai-tutor-avatar">🤖</div>
+          <div class="ai-tutor-info"><h4>Tuteur IA — Python</h4><p>En ligne · Répond en quelques secondes</p></div>
+        </div>
+        <div class="chat-area" id="mod-chat-area" style="max-height:200px;">
+          <div class="msg"><div class="msg-avatar ai-av">🤖</div><div class="msg-bubble">Prêt pour la leçon 3 ? Posez-moi n'importe quelle question sur Python ! 🐍</div></div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="mod-chat-in" placeholder="Posez votre question..." onkeydown="if(event.key==='Enter')sendMsg('mod-chat-in','mod-chat-area')">
+          <button class="chat-send" onclick="sendMsg('mod-chat-in','mod-chat-area')">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIGURATION ANTHROPIC API ──
+// Remplacez par votre clé API Anthropic sur votre serveur sécurisé
+// NE JAMAIS exposer la clé API côté client en production
+// Utiliser un backend proxy : https://votre-backend.com/api/chat
+const API_ENDPOINT = 'https://api.anthropic.com/v1/messages';
+const SYSTEM_PROMPT = `Tu es un tuteur IA bienveillant et pédagogique pour la plateforme TechLearn. 
+Tu enseignes les compétences numériques (Python, HTML/CSS, SQL, Data, IA) à des débutants. 
+Tes réponses sont courtes (3-5 phrases max), claires, avec des exemples de code quand c'est utile.
+Tu utilises un ton encourageant et tu proposes toujours un exercice ou une question de suivi.
+Réponds toujours en français.`;
+
+const mods = [
+  {icon:'💻',title:'Python pour débutants',desc:'Variables, boucles, fonctions. Premiers pas avec Python.',level:'easy',hrs:4,prog:52,status:'progress'},
+  {icon:'🌐',title:'Web & HTML/CSS',desc:'Créez vos premières pages web statiques et responsives.',level:'easy',hrs:3,prog:80,status:'progress'},
+  {icon:'📊',title:'Données & Excel/Sheets',desc:'Tableaux, formules, graphiques essentiels.',level:'easy',hrs:3,prog:100,status:'done'},
+  {icon:'🤖',title:'Introduction à l\'IA',desc:'Comprendre les bases du machine learning.',level:'med',hrs:5,prog:0,status:'new'},
+  {icon:'🛠',title:'Outils développeur',desc:'Terminal, Git, éditeur de code.',level:'med',hrs:4,prog:0,status:'new'},
+  {icon:'🗄',title:'Bases de données SQL',desc:'Requêtes, tables, relations simples.',level:'med',hrs:5,prog:0,status:'new'},
+  {icon:'📱',title:'Apps no-code',desc:'Bubble, Glide : créer des apps sans coder.',level:'easy',hrs:3,prog:0,status:'new'},
+  {icon:'🔐',title:'Cybersécurité',desc:'Mots de passe, phishing, bonnes pratiques.',level:'easy',hrs:2,prog:0,status:'new'},
+  {icon:'☁️',title:'Cloud & services',desc:'AWS, Google Cloud : intro pratique.',level:'hard',hrs:6,prog:0,status:'new'},
+];
+
+function blbl(l){return l==='easy'?'Débutant':l==='med'?'Intermédiaire':'Avancé';}
+function bcls(l){return l==='easy'?'be':l==='med'?'bm':'bh';}
+function stlbl(s){return s==='new'?'Nouveau':s==='progress'?'En cours':'Terminé';}
+function stcls(s){return s==='new'?'sn':s==='progress'?'sp':'sd';}
+
+function renderHome(){
+  document.getElementById('home-mods').innerHTML=mods.slice(0,6).map(m=>`
+    <div class="mcard" onclick="openModule()">
+      <div class="mcard-icon">${m.icon}</div>
+      <div class="mcard-title">${m.title}</div>
+      <div class="mcard-desc">${m.desc}</div>
+      <div class="ai-chip">🤖 Tuteur IA inclus</div>
+      <div class="mcard-foot" style="margin-top:10px">
+        <span class="mbadge ${bcls(m.level)}">${blbl(m.level)}</span>
+        <span class="mcard-dur">${m.hrs}h</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderPlat(filter='all'){
+  const list=filter==='all'?mods:mods.filter(m=>m.level===filter);
+  document.getElementById('plat-mods').innerHTML=list.map(m=>`
+    <div class="pcard" onclick="openModule()">
+      <div class="pcard-top">
+        <div class="pcard-icon">${m.icon}</div>
+        <div class="pst ${stcls(m.status)}">${stlbl(m.status)}</div>
+      </div>
+      <div class="pcard-title">${m.title}</div>
+      <div class="pcard-desc">${m.desc} <span style="color:var(--accent)">· 🤖 IA</span></div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${m.prog}%"></div></div>
+      <div class="pcard-meta"><span>${m.prog}% complété</span><span>${m.hrs}h · ${blbl(m.level)}</span></div>
+    </div>`).join('');
+}
+
+function doFilter(btn,f){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderPlat(f);
+}
+
+function show(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('view-'+name).classList.add('on');
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  const nt=document.getElementById('ntab-'+name);
+  if(nt)nt.classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function openModule(){ show('module'); }
+
+// Histories par chat
+const histories = {};
+
+async function sendMsg(inputId, areaId){
+  const inp=document.getElementById(inputId);
+  const txt=inp.value.trim();
+  if(!txt)return;
+  addMsg(areaId,txt,true);
+  inp.value='';
+  if(!histories[areaId]) histories[areaId]=[];
+  histories[areaId].push({role:'user',content:txt});
+  showTyping(areaId);
+  try {
+    const res = await fetch(API_ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        system: SYSTEM_PROMPT,
+        messages: histories[areaId]
+      })
+    });
+    const data = await res.json();
+    removeTyping(areaId);
+    const reply = data.content?.[0]?.text || "Désolé, une erreur est survenue. Réessayez !";
+    histories[areaId].push({role:'assistant',content:reply});
+    addMsg(areaId,reply,false);
+  } catch(e){
+    removeTyping(areaId);
+    addMsg(areaId,"⚠️ Connexion à l'IA impossible. Vérifiez votre clé API dans le fichier HTML.",false);
+  }
+}
+
+function addMsg(areaId,text,isUser){
+  const area=document.getElementById(areaId);
+  const div=document.createElement('div');
+  div.className='msg'+(isUser?' usr':'');
+  const formattedText = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`(.*?)`/g,'<code style="background:rgba(79,70,229,.08);padding:1px 5px;border-radius:4px;font-family:monospace">$1</code>');
+  div.innerHTML=`<div class="msg-avatar ${isUser?'usr-av':'ai-av'}">${isUser?'A':'🤖'}</div><div class="msg-bubble">${formattedText}</div>`;
+  area.appendChild(div);
+  area.scrollTop=area.scrollHeight;
+}
+
+function showTyping(areaId){
+  const area=document.getElementById(areaId);
+  const div=document.createElement('div');
+  div.className='msg'; div.id=areaId+'-typing';
+  div.innerHTML=`<div class="msg-avatar ai-av">🤖</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  area.appendChild(div);
+  area.scrollTop=area.scrollHeight;
+}
+
+function removeTyping(areaId){
+  const t=document.getElementById(areaId+'-typing');
+  if(t)t.remove();
+}
+
+renderHome(); renderPlat();
+</script>
+</body>
+</html>

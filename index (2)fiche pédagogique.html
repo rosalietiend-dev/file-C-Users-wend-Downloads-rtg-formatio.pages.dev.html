@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>L'Atelier de Classe — Ressources pédagogiques pour enseignants de la PS au CM2</title>
+<meta name="description" content="Des milliers de ressources pédagogiques testées et éprouvées, conçues par des enseignants pour des enseignants. De la PS au CM2. À partir de 4,90 €/mois." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #F4EDDF;
+    --paper-warm: #EFE4CE;
+    --ink: #1E2A2F;
+    --ink-soft: #3A4A50;
+    --terracotta: #C75D3D;
+    --terracotta-dark: #A8462A;
+    --forest: #46624A;
+    --mustard: #E2B23A;
+    --rose: #E8B5A0;
+    --cloud: #FBF8F1;
+    --line: rgba(30, 42, 47, 0.12);
+    --shadow-sm: 0 1px 2px rgba(30, 42, 47, 0.06), 0 2px 6px rgba(30, 42, 47, 0.04);
+    --shadow-md: 0 4px 12px rgba(30, 42, 47, 0.08), 0 12px 32px rgba(30, 42, 47, 0.06);
+    --shadow-lg: 0 12px 40px rgba(30, 42, 47, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(30,42,47,0.05) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 237, 223, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    gap: 32px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid; place-items: center;
+    border-radius: 8px;
+    transform: rotate(-3deg);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    box-shadow: 3px 3px 0 var(--terracotta);
+  }
+  .logo small {
+    font-family: 'Caveat', cursive;
+    color: var(--terracotta);
+    font-size: 15px;
+    font-weight: 500;
+    margin-left: -4px;
+    margin-top: 6px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: rgba(30,42,47,0.06); }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover {
+    background: var(--terracotta);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-accent {
+    background: var(--terracotta);
+    color: var(--cloud);
+    box-shadow: 0 6px 0 var(--terracotta-dark), var(--shadow-md);
+  }
+  .btn-accent:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 var(--terracotta-dark), var(--shadow-sm);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cloud);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px;
+    background: var(--forest);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    font-variation-settings: "SOFT" 80, "WONK" 0, "opsz" 144;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    position: relative;
+  }
+  h1 em::after {
+    content: '';
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 4%;
+    height: 8px;
+    background: var(--mustard);
+    opacity: 0.45;
+    z-index: -1;
+    transform: rotate(-1deg);
+  }
+  .hero p.lead {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .search-box {
+    background: var(--cloud);
+    border: 1.5px solid var(--ink);
+    border-radius: 16px;
+    padding: 8px 8px 8px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 6px 6px 0 var(--ink);
+    max-width: 520px;
+    transition: transform 0.2s;
+  }
+  .search-box:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .search-box svg { color: var(--ink-soft); flex-shrink: 0; }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    padding: 12px 0;
+  }
+  .search-box input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+  .search-box button {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-box button:hover { background: var(--terracotta); }
+
+  .search-tags {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-tags span { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
+  .tag {
+    font-size: 13px;
+    padding: 5px 12px;
+    background: var(--paper-warm);
+    border-radius: 999px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .tag:hover {
+    background: var(--cloud);
+    border-color: var(--ink);
+  }
+
+  /* Hero visual collage */
+  .hero-visual {
+    position: relative;
+    height: 520px;
+  }
+  .card-float {
+    position: absolute;
+    background: var(--cloud);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+    transition: transform 0.4s cubic-bezier(.2,.7,.3,1);
+  }
+  .card-float:hover { transform: translateY(-6px) rotate(0deg) !important; }
+  .card-1 {
+    top: 0; left: 10%;
+    width: 220px;
+    transform: rotate(-6deg);
+    z-index: 3;
+  }
+  .card-2 {
+    top: 30%; right: 0;
+    width: 240px;
+    transform: rotate(4deg);
+    z-index: 2;
+  }
+  .card-3 {
+    bottom: 0; left: 0;
+    width: 230px;
+    transform: rotate(-3deg);
+    z-index: 4;
+  }
+  .card-4 {
+    bottom: 8%; right: 12%;
+    width: 200px;
+    transform: rotate(6deg);
+    z-index: 1;
+    background: var(--mustard);
+  }
+  .card-thumb {
+    height: 110px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+  .card-1 .card-thumb { background: linear-gradient(135deg, #F4C430, #E8B5A0); }
+  .card-2 .card-thumb { background: linear-gradient(135deg, #46624A, #7DAE82); }
+  .card-3 .card-thumb { background: linear-gradient(135deg, #C75D3D, #E8B5A0); }
+  .card-4 .card-thumb { background: rgba(255,255,255,0.4); }
+  .card-float .level-pills {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .level-pill {
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .card-float h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .card-float .price {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--terracotta);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .doodle-arrow {
+    position: absolute;
+    color: var(--terracotta);
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    transform: rotate(-15deg);
+    top: 45%;
+    left: 38%;
+    z-index: 5;
+  }
+
+  /* ============ STATS STRIP ============ */
+  .stats-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 0;
+    margin: 60px 0;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 50%, rgba(199, 93, 61, 0.2), transparent 50%);
+    pointer-events: none;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+  }
+  .stat {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(244, 237, 223, 0.15);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 500;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--mustard);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 14px;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  /* ============ SECTION HEADER ============ */
+  section { padding: 70px 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 44px;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .section-head-left { max-width: 640px; }
+  .section-kicker {
+    font-family: 'Caveat', cursive;
+    color: var(--terracotta);
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-variation-settings: "SOFT" 80;
+  }
+  h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .section-head p {
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin-top: 12px;
+  }
+
+  /* ============ FILTER TABS ============ */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--cloud);
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .filter-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .filter-tab:not(.active):hover { background: var(--paper-warm); }
+
+  /* ============ RESOURCE GRID ============ */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .resource {
+    background: var(--cloud);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(.2,.7,.3,1), box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .resource:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+  .resource-thumb {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #F4C430 0%, #E8B5A0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .resource:nth-child(2) .resource-thumb { background: linear-gradient(135deg, #46624A, #7DAE82); }
+  .resource:nth-child(3) .resource-thumb { background: linear-gradient(135deg, #C75D3D, #E8B5A0); }
+  .resource:nth-child(4) .resource-thumb { background: linear-gradient(135deg, #1E2A2F, #46624A); }
+  .resource:nth-child(5) .resource-thumb { background: linear-gradient(135deg, #E2B23A, #C75D3D); }
+  .resource:nth-child(6) .resource-thumb { background: linear-gradient(135deg, #E8B5A0, #F4C430); }
+  .resource:nth-child(7) .resource-thumb { background: linear-gradient(135deg, #7DAE82, #E2B23A); }
+  .resource:nth-child(8) .resource-thumb { background: linear-gradient(135deg, #C75D3D, #1E2A2F); }
+  .resource-price {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--cloud);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  .resource-price.free { background: var(--forest); color: var(--cloud); }
+  .resource-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+  .resource-levels {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .resource h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 10px;
+    flex: 1;
+  }
+  .resource-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: auto;
+  }
+  .stars { color: var(--mustard); }
+
+  .grid-cta {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  /* ============ PRICING ============ */
+  .pricing-section {
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 28px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+  }
+  .pricing-card::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 20%;
+    width: 280px;
+    height: 280px;
+    background: var(--mustard);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+  }
+  .pricing-content { position: relative; z-index: 2; }
+  .badge-new {
+    display: inline-block;
+    background: var(--mustard);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .pricing-card h2 {
+    color: var(--paper);
+    margin-bottom: 16px;
+  }
+  .pricing-card h2 em { color: var(--mustard); }
+  .pricing-card p {
+    color: rgba(244, 237, 223, 0.8);
+    margin-bottom: 28px;
+    font-size: 17px;
+  }
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: rgba(244, 237, 223, 0.95);
+    font-size: 15px;
+    border-bottom: 1px dashed rgba(244, 237, 223, 0.15);
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .check {
+    width: 22px; height: 22px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .pricing-visual {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .price-tag {
+    background: var(--cloud);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 36px;
+    transform: rotate(-2deg);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .price-tag::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    border: 4px solid var(--paper);
+  }
+  .price-tag .from { font-size: 14px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .price-tag .amount {
+    font-family: 'Fraunces', serif;
+    font-size: 88px;
+    font-weight: 500;
+    line-height: 1;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--terracotta);
+  }
+  .price-tag .amount sup { font-size: 32px; vertical-align: super; }
+  .price-tag .period { font-size: 15px; color: var(--ink-soft); margin-bottom: 24px; }
+  .price-tag .scribble {
+    font-family: 'Caveat', cursive;
+    color: var(--forest);
+    font-size: 22px;
+    transform: rotate(-3deg);
+    display: inline-block;
+    margin-top: 14px;
+  }
+
+  /* ============ LEVELS ============ */
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .cycle {
+    background: var(--cloud);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .cycle:hover { transform: translateY(-4px); }
+  .cycle-number {
+    font-family: 'Fraunces', serif;
+    font-size: 110px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1;
+    color: var(--paper-warm);
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+  .cycle-label {
+    font-size: 13px;
+    color: var(--terracotta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .cycle h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .level-list {
+    list-style: none;
+    position: relative;
+  }
+  .level-list li {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: padding 0.2s;
+  }
+  .level-list li:hover { padding-left: 6px; color: var(--terracotta); }
+  .level-list li:last-child { border-bottom: none; }
+  .level-list .age { font-size: 13px; color: var(--ink-soft); }
+  .level-list .arrow {
+    color: var(--terracotta);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .level-list li:hover .arrow { opacity: 1; }
+
+  /* ============ DUAL CTA ============ */
+  .dual-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .cta-card {
+    background: var(--paper-warm);
+    border-radius: 24px;
+    padding: 44px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card.dark {
+    background: var(--forest);
+    color: var(--paper);
+  }
+  .cta-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .cta-card p {
+    margin-bottom: 24px;
+    opacity: 0.85;
+    font-size: 15px;
+    max-width: 90%;
+  }
+  .cta-card .btn { background: var(--ink); color: var(--paper); }
+  .cta-card.dark .btn { background: var(--mustard); color: var(--ink); }
+  .cta-card.dark .btn:hover { background: var(--cloud); }
+  .cta-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0 30px;
+    margin-top: 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .footer-brand p {
+    color: rgba(244, 237, 223, 0.7);
+    font-size: 14px;
+    margin-top: 16px;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  footer h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: var(--mustard);
+    font-weight: 500;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul a {
+    color: rgba(244, 237, 223, 0.75);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  footer ul a:hover { color: var(--mustard); }
+  .footer-bottom {
+    border-top: 1px solid rgba(244, 237, 223, 0.15);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(244, 237, 223, 0.6);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+  }
+  .card-1 { --r: -6deg; animation: float 6s ease-in-out infinite; }
+  .card-2 { --r: 4deg; animation: float 7s ease-in-out infinite 0.5s; }
+  .card-3 { --r: -3deg; animation: float 6.5s ease-in-out infinite 1s; }
+  .card-4 { --r: 6deg; animation: float 7.5s ease-in-out infinite 1.5s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease-out both; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { height: 380px; margin-top: 30px; }
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    .levels-grid { grid-template-columns: 1fr; }
+    .pricing-card { grid-template-columns: 1fr; padding: 40px; gap: 30px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(244,237,223,0.15); padding-bottom: 20px; }
+    .stat:nth-child(3), .stat:nth-child(4) { border-bottom: none; padding-bottom: 0; }
+    .dual-cta { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    .resources-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .pricing-card { padding: 30px; }
+    .price-tag .amount { font-size: 64px; }
+    section { padding: 50px 0; }
+    .hero { padding: 50px 0 30px; }
+    .nav-actions .btn-ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">A</span>
+        L'Atelier <small>de Classe</small>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#ressources">Ressources</a></li>
+        <li><a href="#niveaux">Niveaux</a></li>
+        <li><a href="#offre">Notre offre</a></li>
+        <li><a href="#contributeurs">Contribuer</a></li>
+        <li><a href="#ecoles">Écoles</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost">Connexion</a>
+        <a href="#offre" class="btn btn-primary">S'abonner →</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left fade-up">
+        <span class="eyebrow">
+          <span class="dot"></span>
+          Nouveau · 12 fiches publiées cette semaine
+        </span>
+        <h1>
+          Faire classe,<br>
+          <em>tout simplement</em>.
+        </h1>
+        <p class="lead">
+          Des milliers de ressources testées et éprouvées, conçues par des enseignant·e·s pour des enseignant·e·s. Téléchargez, imprimez, enseignez — de la Petite Section au CM2.
+        </p>
+
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Une fiche, un thème, un niveau…" />
+          <button>Chercher</button>
+        </div>
+
+        <div class="search-tags">
+          <span>Populaire :</span>
+          <span class="tag">Lecture CP</span>
+          <span class="tag">Graphisme MS</span>
+          <span class="tag">Fractions CM1</span>
+          <span class="tag">Poésies</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card-float card-1">
+          <div class="card-thumb">📝</div>
+          <div class="level-pills">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+          </div>
+          <h4>Graphisme : les boucles</h4>
+          <div class="price">Gratuit</div>
+        </div>
+        <div class="card-float card-2">
+          <div class="card-thumb">🔢</div>
+          <div class="level-pills">
+            <span class="level-pill">CE1</span>
+          </div>
+          <h4>Les tables de multiplication</h4>
+          <div class="price">3 crédits</div>
+        </div>
+        <div class="card-float card-3">
+          <div class="card-thumb">🌱</div>
+          <div class="level-pills">
+            <span class="level-pill">GS</span>
+            <span class="level-pill">CP</span>
+          </div>
+          <h4>Sciences : les plantations</h4>
+          <div class="price">8 crédits</div>
+        </div>
+        <div class="card-float card-4">
+          <div class="card-thumb">✏️</div>
+          <div class="level-pills">
+            <span class="level-pill">CM2</span>
+          </div>
+          <h4>Dictées préparées</h4>
+          <div class="price">Gratuit</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-strip">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-number">6 200+</div>
+          <div class="stat-label">fiches disponibles</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">35 000</div>
+          <div class="stat-label">enseignant·e·s abonné·e·s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">800</div>
+          <div class="stat-label">écoles partenaires</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">2M+</div>
+          <div class="stat-label">téléchargements</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section id="ressources">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-kicker">— Fraîchement publiées</div>
+        <h2>Les ressources <em>du moment</em></h2>
+        <p>Des fiches imaginées par des enseignant·e·s en exercice, validées en classe, prêtes à imprimer.</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active">Récentes</button>
+        <button class="filter-tab">Populaires</button>
+        <button class="filter-tab">Mieux notées</button>
+      </div>
+    </div>
+
+    <div class="resources-grid">
+      <article class="resource">
+        <div class="resource-thumb">🌷
+          <span class="resource-price free">Gratuit</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>Graphisme de printemps</h3>
+          <div class="resource-meta">
+            <span>📥 1,2k</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">🧮
+          <span class="resource-price">7 crédits</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>100 fiches de maths et français — Printemps</h3>
+          <div class="resource-meta">
+            <span>📥 842</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">📜
+          <span class="resource-price free">Gratuit</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">CP</span>
+            <span class="level-pill">CE1</span>
+            <span class="level-pill">CE2</span>
+            <span class="level-pill">CM1</span>
+            <span class="level-pill">CM2</span>
+          </div>
+          <h3>12 poésies pour le printemps</h3>
+          <div class="resource-meta">
+            <span>📥 2,4k</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">🦆
+          <span class="resource-price">15 crédits</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>Dans la mare il y a… (séquence complète)</h3>
+          <div class="resource-meta">
+            <span>📥 318</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">🌍
+          <span class="resource-price">9 crédits</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>Progression maths et langage</h3>
+          <div class="resource-meta">
+            <span>📥 521</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">🌸
+          <span class="resource-price free">Gratuit</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>Memory du printemps</h3>
+          <div class="resource-meta">
+            <span>📥 1,8k</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">🎨
+          <span class="resource-price">6 crédits</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+            <span class="level-pill">GS</span>
+            <span class="level-pill">CP</span>
+          </div>
+          <h3>Pack thématique — Vive le printemps !</h3>
+          <div class="resource-meta">
+            <span>📥 967</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="resource">
+        <div class="resource-thumb">📚
+          <span class="resource-price">10 crédits</span>
+        </div>
+        <div class="resource-body">
+          <div class="resource-levels">
+            <span class="level-pill">PS</span>
+            <span class="level-pill">MS</span>
+            <span class="level-pill">GS</span>
+          </div>
+          <h3>Bricolages du semestre (février → juin)</h3>
+          <div class="resource-meta">
+            <span>📥 645</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-cta">
+      <a href="#" class="btn btn-primary">Explorer toutes les ressources →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing-section" id="offre">
+  <div class="container">
+    <div class="pricing-card">
+      <div class="pricing-content">
+        <span class="badge-new">★ Nouvelle offre</span>
+        <h2>Formule <em>Fidélité</em></h2>
+        <p>Accédez à <strong>toute la bibliothèque</strong>, prête à l'emploi, imaginée par des enseignant·e·s pour des enseignant·e·s. Français, maths, histoire, découverte du monde, EPS et bien plus.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Accès illimité à plus de 6 200 fiches</li>
+          <li><span class="check">✓</span> Nouvelles ressources chaque semaine</li>
+          <li><span class="check">✓</span> Téléchargement et impression sans limite</li>
+          <li><span class="check">✓</span> Filtres avancés par matière, niveau, note</li>
+          <li><span class="check">✓</span> Sans engagement — résiliation en 1 clic</li>
+        </ul>
+        <a href="#" class="btn btn-accent">J'en profite !</a>
+      </div>
+      <div class="pricing-visual">
+        <div class="price-tag">
+          <div class="from">À partir de</div>
+          <div class="amount">4<sup>,90</sup></div>
+          <div class="period">€ / mois</div>
+          <hr style="border: none; border-top: 1px dashed #ccc; margin: 0 0 14px;">
+          <div class="scribble">soit ~16¢ par jour ✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVELS ============ -->
+<section id="niveaux">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-kicker">— De la maternelle au CM2</div>
+        <h2>Parcourir <em>par cycle</em></h2>
+        <p>Toutes les fiches sont triées par niveau, par cycle et par âge pour vous faire gagner du temps.</p>
+      </div>
+    </div>
+
+    <div class="levels-grid">
+      <div class="cycle">
+        <div class="cycle-number">1</div>
+        <div class="cycle-label">Cycle 1 · Apprentissages premiers</div>
+        <h3>Maternelle</h3>
+        <ul class="level-list">
+          <li><span>TPS <span class="age">· 2-3 ans</span></span><span class="arrow">→</span></li>
+          <li><span>PS <span class="age">· 3-4 ans</span></span><span class="arrow">→</span></li>
+          <li><span>MS <span class="age">· 4-5 ans</span></span><span class="arrow">→</span></li>
+          <li><span>GS <span class="age">· 5-6 ans</span></span><span class="arrow">→</span></li>
+        </ul>
+      </div>
+      <div class="cycle">
+        <div class="cycle-number">2</div>
+        <div class="cycle-label">Cycle 2 · Fondamentaux</div>
+        <h3>Élémentaire</h3>
+        <ul class="level-list">
+          <li><span>CP <span class="age">· 6-7 ans</span></span><span class="arrow">→</span></li>
+          <li><span>CE1 <span class="age">· 7-8 ans</span></span><span class="arrow">→</span></li>
+          <li><span>CE2 <span class="age">· 8-9 ans</span></span><span class="arrow">→</span></li>
+        </ul>
+      </div>
+      <div class="cycle">
+        <div class="cycle-number">3</div>
+        <div class="cycle-label">Cycle 3 · Consolidation</div>
+        <h3>Moyens</h3>
+        <ul class="level-list">
+          <li><span>CM1 <span class="age">· 9-10 ans</span></span><span class="arrow">→</span></li>
+          <li><span>CM2 <span class="age">· 10-11 ans</span></span><span class="arrow">→</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DUAL CTA ============ -->
+<section>
+  <div class="container">
+    <div class="dual-cta">
+      <div class="cta-card" id="contributeurs">
+        <span class="cta-icon">✍️</span>
+        <h3>Vous créez des ressources pédagogiques ?</h3>
+        <p>Enseignant·e, blogueur·se ou éditeur de contenu : et si vos ressources rejoignaient celles de notre plateforme ? Une belle occasion de partager vos créations et de gagner en visibilité.</p>
+        <a href="#" class="btn">Devenir contributeur →</a>
+      </div>
+      <div class="cta-card dark" id="ecoles">
+        <span class="cta-icon">🏫</span>
+        <h3>Vous représentez une école ?</h3>
+        <p>Simplifiez le quotidien de votre équipe pédagogique grâce à un accès illimité, conçu pour faciliter l'organisation, l'enseignement et la gestion de votre établissement.</p>
+        <a href="#" class="btn">Offre établissement →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color: var(--paper);">
+          <span class="logo-mark" style="background: var(--mustard); color: var(--ink); box-shadow: 3px 3px 0 var(--terracotta);">A</span>
+          L'Atelier <small style="color: var(--mustard);">de Classe</small>
+        </a>
+        <p>La plateforme française de ressources pédagogiques conçues par et pour les enseignant·e·s. Depuis 2009.</p>
+      </div>
+      <div>
+        <h5>Cycle 1</h5>
+        <ul>
+          <li><a href="#">TPS (2-3 ans)</a></li>
+          <li><a href="#">PS (3-4 ans)</a></li>
+          <li><a href="#">MS (4-5 ans)</a></li>
+          <li><a href="#">GS (5-6 ans)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Cycles 2 & 3</h5>
+        <ul>
+          <li><a href="#">CP · CE1 · CE2</a></li>
+          <li><a href="#">CM1 · CM2</a></li>
+          <li><a href="#">Toutes les matières</a></li>
+          <li><a href="#">Packs thématiques</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>L'atelier</h5>
+        <ul>
+          <li><a href="#">Notre offre</a></li>
+          <li><a href="#">Devenir contributeur</a></li>
+          <li><a href="#">Offre établissement</a></li>
+          <li><a href="#">Mandat administratif</a></li>
+          <li><a href="#">FAQ & Aide</a></li>
+          <li><a href="#">Nous contacter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 L'Atelier de Classe · Fait avec ♥ pour les enseignant·e·s</div>
+      <div>
+        <a href="#" style="color: rgba(244,237,223,0.6); text-decoration: none; margin-right: 16px;">Mentions légales</a>
+        <a href="#" style="color: rgba(244,237,223,0.6); text-decoration: none; margin-right: 16px;">Confidentialité</a>
+        <a href="#" style="color: rgba(244,237,223,0.6); text-decoration: none;">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Search demo
+  document.querySelector('.search-box button').addEventListener('click', () => {
+    const input = document.querySelector('.search-box input');
+    if (input.value.trim()) {
+      input.style.transition = 'all 0.3s';
+      input.placeholder = `Recherche en cours : "${input.value}"...`;
+      input.value = '';
+      setTimeout(() => {
+        input.placeholder = 'Une fiche, un thème, un niveau…';
+      }, 2500);
+    }
+  });
+
+  // Smooth scroll for tags
+  document.querySelectorAll('.tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      document.querySelector('.search-box input').value = tag.textContent;
+      document.querySelector('.search-box input').focus();
+    });
+  });
+</script>
+
+</body>
+</html>
